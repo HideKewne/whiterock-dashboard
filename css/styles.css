@@ -536,18 +536,18 @@ body.dark-mode .rock-highlight {
     transition: all var(--transition-slow);
 }
 
-/* Light mode (Rock): ONLINE indicator on top */
+/* Light mode (Rock): ONLINE indicator below rock */
 body.light-mode .status-indicator {
-    order: -1;
-    margin-bottom: 16px;
-    margin-top: 0;
-}
-
-/* Dark mode (Pond): ONLINE indicator below rock */
-body.dark-mode .status-indicator {
     order: 1;
     margin-top: 16px;
     margin-bottom: 0;
+}
+
+/* Dark mode (Pond): ONLINE indicator above rock */
+body.dark-mode .status-indicator {
+    order: -1;
+    margin-bottom: 16px;
+    margin-top: 0;
     background: rgba(5, 205, 255, 0.12);
     border: 1px solid rgba(5, 205, 255, 0.3);
     box-shadow: 0 4px 16px rgba(5, 205, 255, 0.2);
