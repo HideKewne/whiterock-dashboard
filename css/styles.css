@@ -250,6 +250,7 @@ body.dark-mode .top-nav {
     font-size: 14px;
     font-weight: 500;
     transition: all var(--transition-fast);
+    position: relative;
 }
 
 .nav-link:hover {
@@ -260,6 +261,19 @@ body.dark-mode .top-nav {
 .nav-link.active {
     color: var(--primary-cyan);
     background: var(--primary-cyan-subtle);
+}
+
+/* Active nav underline */
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 2px;
+    background: var(--primary-cyan);
+    border-radius: 1px;
 }
 
 .nav-icon {
@@ -319,6 +333,13 @@ body.dark-mode .time {
     font-size: 13px;
     border: 2px solid var(--card-border);
     transition: border-color var(--transition-slow);
+    overflow: hidden;
+}
+
+.user-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .user-name {
@@ -507,7 +528,6 @@ body.dark-mode .rock-highlight {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-top: 16px;
     padding: 10px 18px;
     background: rgba(16, 185, 129, 0.12);
     border-radius: 50px;
@@ -516,7 +536,18 @@ body.dark-mode .rock-highlight {
     transition: all var(--transition-slow);
 }
 
+/* Light mode (Rock): ONLINE indicator on top */
+body.light-mode .status-indicator {
+    order: -1;
+    margin-bottom: 16px;
+    margin-top: 0;
+}
+
+/* Dark mode (Pond): ONLINE indicator below rock */
 body.dark-mode .status-indicator {
+    order: 1;
+    margin-top: 16px;
+    margin-bottom: 0;
     background: rgba(5, 205, 255, 0.12);
     border: 1px solid rgba(5, 205, 255, 0.3);
     box-shadow: 0 4px 16px rgba(5, 205, 255, 0.2);
@@ -800,6 +831,23 @@ body.dark-mode .leaderboard-item:hover {
     font-weight: 800;
     color: var(--primary-cyan);
     min-width: 30px;
+}
+
+/* Agent Avatar */
+.agent-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid var(--card-border);
+    transition: border-color var(--transition-slow);
+}
+
+.agent-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 .agent-info {
