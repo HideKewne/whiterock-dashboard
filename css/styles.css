@@ -237,6 +237,10 @@ body.dark-mode .top-nav {
     display: flex;
     align-items: center;
     gap: 8px;
+    /* Perfect centering */
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 .nav-link {
@@ -263,14 +267,14 @@ body.dark-mode .top-nav {
     background: var(--primary-cyan-subtle);
 }
 
-/* Active nav underline */
+/* Active nav underline - at junction of pill and nav bar */
 .nav-link.active::after {
     content: '';
     position: absolute;
-    bottom: 2px;
+    bottom: -16px;
     left: 50%;
     transform: translateX(-50%);
-    width: 60%;
+    width: 70%;
     height: 2px;
     background: var(--primary-cyan);
     border-radius: 1px;
@@ -368,15 +372,18 @@ body.dark-mode .time {
     align-items: center;
 }
 
-/* Water Ripple Effect */
+/* Water Ripple Effect - positioned inside rock-button */
 .ripple-container {
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
+    width: 600px;
+    height: 600px;
     pointer-events: none;
     opacity: 0;
     transition: opacity var(--transition-slow);
+    z-index: -1;
 }
 
 body.dark-mode .ripple-container {
@@ -431,6 +438,9 @@ body.dark-mode .ripple-ring:nth-child(4) { animation-delay: 2.1s; }
     flex-direction: column;
     align-items: center;
     cursor: pointer;
+    /* Fixed height to allow absolute positioning of status indicator */
+    min-height: 320px;
+    justify-content: center;
 }
 
 .rock-button {
@@ -533,21 +543,28 @@ body.dark-mode .rock-highlight {
     border-radius: 50px;
     border: 1px solid rgba(16, 185, 129, 0.25);
     box-shadow: 0 2px 8px rgba(16, 185, 129, 0.15);
-    transition: all var(--transition-slow);
+    /* Absolute positioning for smooth animation */
+    position: absolute;
+    left: 50%;
+    z-index: 5;
+    /* Smooth transition for position change */
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                top 0.6s cubic-bezier(0.4, 0, 0.2, 1),
+                background 0.6s ease,
+                border 0.6s ease,
+                box-shadow 0.6s ease;
 }
 
 /* Light mode (Rock): ONLINE indicator below rock */
 body.light-mode .status-indicator {
-    order: 1;
-    margin-top: 16px;
-    margin-bottom: 0;
+    top: calc(50% + 110px);
+    transform: translateX(-50%) translateY(0);
 }
 
-/* Dark mode (Pond): ONLINE indicator above rock */
+/* Dark mode (Pond): ONLINE indicator above rock - higher position */
 body.dark-mode .status-indicator {
-    order: -1;
-    margin-bottom: 16px;
-    margin-top: 0;
+    top: calc(50% - 180px);
+    transform: translateX(-50%) translateY(0);
     background: rgba(5, 205, 255, 0.12);
     border: 1px solid rgba(5, 205, 255, 0.3);
     box-shadow: 0 4px 16px rgba(5, 205, 255, 0.2);
@@ -659,11 +676,15 @@ body.dark-mode .stat-card {
 }
 
 body.light-mode .stat-card:hover {
-    box-shadow: 0 12px 40px rgba(24, 49, 83, 0.18);
+    border: 1px solid rgba(5, 205, 255, 0.5);
+    box-shadow: 0 0 12px rgba(5, 205, 255, 0.15),
+                0 8px 24px rgba(24, 49, 83, 0.12);
 }
 
 body.dark-mode .stat-card:hover {
-    box-shadow: 0 8px 40px rgba(5, 205, 255, 0.2);
+    border: 1px solid rgba(5, 205, 255, 0.4);
+    box-shadow: 0 0 15px rgba(5, 205, 255, 0.15),
+                0 0 25px rgba(5, 205, 255, 0.08);
 }
 
 .stat-card.float-top-left { top: 0; left: 0; animation-delay: 0s; }
@@ -739,6 +760,7 @@ body.dark-mode .stat-card:hover {
 .leaderboard-panel {
     position: fixed;
     top: calc(var(--nav-height) + 24px);
+    bottom: 24px;
     right: 24px;
     width: 320px;
     background: var(--bg-card);
@@ -748,6 +770,9 @@ body.dark-mode .stat-card:hover {
     padding: 24px;
     z-index: 50;
     transition: all var(--transition-slow);
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
 }
 
 body.light-mode .leaderboard-panel {
@@ -763,13 +788,17 @@ body.dark-mode .leaderboard-panel {
 .panel-header {
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: space-between;
     margin-bottom: 20px;
 }
 
+.panel-header h3 {
+    margin: 0;
+}
+
 .trophy-icon {
-    width: 26px;
-    height: 26px;
+    width: 38px;
+    height: 38px;
     color: #F59E0B;
     filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.4));
 }
@@ -785,6 +814,8 @@ body.dark-mode .leaderboard-panel {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    flex: 1;
+    overflow: visible;
 }
 
 .leaderboard-item {
